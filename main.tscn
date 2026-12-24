@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://4ce4ol4e1tv2"]
+
+[ext_resource type="Script" uid="uid://yphharti6skx" path="res://Player.cs" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cpuap1fly6pkx" path="res://Enemy.cs" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://dahybesxgp6sj" path="res://StateMachine.cs" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://cqqdpk4inpsgk" path="res://Patrol.cs" id="4_5vw27"]
+[ext_resource type="Script" uid="uid://b4fnuk6o0nfjs" path="res://Chase.cs" id="5_kek77"]
+[ext_resource type="Script" uid="uid://dlbf0dpgnlooo" path="res://Attack.cs" id="6_4c57u"]
+[ext_resource type="Script" uid="uid://b1e08nvxg867s" path="res://Retreat.cs" id="7_efxa6"]
+[ext_resource type="Script" uid="uid://dc0h2oqxnh043" path="res://Recover.cs" id="8_dg77c"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ivjud"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ivjud"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7dm0k"]
+albedo_color = Color(0.62690425, 2.4185701e-06, 5.2943824e-07, 1)
+
+[node name="Main" type="Node3D" unique_id=576810526]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1967750558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(20, 1, 20)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1098490384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=426833949]
+mesh = SubResource("CapsuleMesh_ivjud")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=541318716]
+shape = SubResource("CapsuleShape3D_ivjud")
+
+[node name="Enemy" type="CharacterBody3D" parent="." unique_id=2135669873 node_paths=PackedStringArray("Target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, 0)
+script = ExtResource("2_h2yge")
+Target = NodePath("../Player")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enemy" unique_id=1498061921]
+material_override = SubResource("StandardMaterial3D_7dm0k")
+mesh = SubResource("CapsuleMesh_ivjud")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Enemy" unique_id=1231189024]
+shape = SubResource("CapsuleShape3D_ivjud")
+
+[node name="StateMachine" type="Node" parent="Enemy" unique_id=1376086217]
+script = ExtResource("3_1bvp3")
+
+[node name="Patrol" type="Node" parent="Enemy/StateMachine" unique_id=1083918246]
+script = ExtResource("4_5vw27")
+
+[node name="Chase" type="Node" parent="Enemy/StateMachine" unique_id=918204987]
+script = ExtResource("5_kek77")
+
+[node name="Attack" type="Node" parent="Enemy/StateMachine" unique_id=941660056]
+script = ExtResource("6_4c57u")
+
+[node name="Retreat" type="Node" parent="Enemy/StateMachine" unique_id=347829066]
+script = ExtResource("7_efxa6")
+
+[node name="Recover" type="Node" parent="Enemy/StateMachine" unique_id=716431447]
+script = ExtResource("8_dg77c")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1465347961]
+transform = Transform3D(1, 0, 0, 0, 0.60181504, 0.79863554, 0, -0.79863554, 0.60181504, 0, 16, 12)
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1273810582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 30, 0)
+
+[node name="Wall" type="CSGBox3D" parent="." unique_id=78010891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.250162, -0.11230469, -0.21071625)
+use_collision = true
+size = Vector3(0.4597168, 1.6796875, 20.868423)
+
+[node name="Wall4" type="CSGBox3D" parent="." unique_id=989767630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.76512, -0.11230469, -0.21071625)
+use_collision = true
+size = Vector3(0.4597168, 1.6796875, 20.868423)
+
+[node name="Wall2" type="CSGBox3D" parent="." unique_id=1734607206]
+transform = Transform3D(-0.00061099126, 0, -0.9999998, 0, 1, 0, 0.9999998, 0, -0.00061099126, 0.034302235, -0.11230469, -10.531824)
+use_collision = true
+size = Vector3(0.4597168, 1.6796875, 20.868423)
+
+[node name="Wall3" type="CSGBox3D" parent="." unique_id=1418336701]
+transform = Transform3D(-0.00061099126, 0, -0.9999998, 0, 1, 0, 0.9999998, 0, -0.00061099126, 0.034302235, -0.11230469, 10.555994)
+use_collision = true
+size = Vector3(0.4597168, 1.6796875, 20.868423)
